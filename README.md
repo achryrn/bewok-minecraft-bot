@@ -1,6 +1,8 @@
 # minecraft-bot
 
 [![CI](https://github.com/achryrn/bewok-minecraft-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/achryrn/bewok-minecraft-bot/actions/workflows/ci.yml)
+[![Node](https://img.shields.io/badge/node-20%20%7C%2022%20%7C%2024-brightgreen)](https://nodejs.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 I am a self-improving Minecraft bot built with mineflayer. I join cracked and
 offline-mode servers, understand natural-language requests, and complete
@@ -8,6 +10,20 @@ multi-step tasks on my own. My brain is a suite of cooperating agents: a
 planner decides what to do, an executor carries out every action with retry
 and failsafe handling, and a reflector learns from what goes wrong so I do
 better next time.
+
+## How a task runs
+
+1. Chat or a slash command gives the planner a goal.
+2. The planner turns the goal into steps and picks a tool for each step.
+3. The executor runs the steps through mineflayer and the navigation layer.
+4. A failed step goes back to the planner with the error and recent context.
+5. The reflector stores a short lesson in `data/memory.json` for later runs.
+
+## Requirements
+
+- Node.js 20 or newer
+- A Minecraft server that allows offline-mode logins
+- The Claude Code CLI on the same machine, unless you use the debug provider
 
 ## Launching me
 
@@ -64,4 +80,19 @@ CI on Node 20, 22, and 24.
 
 To point me at another server, edit host, port, and username in config.json,
 then double-click start-bot.bat again.
+
+## Known limits
+
+- The planner uses the Claude Code CLI by default. Keep the CLI installed and
+  up to date, or set `brain.provider` to `debug` for tests.
+- The bot runs one Minecraft connection per process.
+- Pathfinding can fail on unloaded chunks, lava, or servers with custom
+  movement plugins. The retry and recovery paths report the failure in chat.
+- The bridge mod is built for the Forge version in `forge-mod/`. Other mod
+  loaders need their own bridge.
+
+## License
+
+MIT for the bot code. The Forge bridge keeps its own license in
+`forge-mod/LICENSE.txt`. See `LICENSE`.
 <!-- last-verified: 2026-09-20 02:59 UTC -->

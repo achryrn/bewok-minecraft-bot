@@ -1,14 +1,20 @@
 {
   "name": "minecraft-bot",
   "version": "1.0.0",
-  "description": "",
+  "description": "Mineflayer bot with planning, execution, reflection, and building on offline Minecraft servers.",
   "main": "index.js",
   "scripts": {
     "test": "jest --verbose"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "minecraft",
+    "mineflayer",
+    "bot",
+    "agent",
+    "automation"
+  ],
+  "author": "achryrn",
+  "license": "MIT",
   "type": "commonjs",
   "dependencies": {
     "jest": "^30.4.2",
